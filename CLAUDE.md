@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A single-page, static, Hebrew (RTL) marketing site for בר שירה דהן, an emotional coach for women and teenage girls. There is no build step, package manager, linter or test suite: the whole site is `index.html` (inline CSS in `<style>`, inline JS in one `<script>` at the end of `<body>`) plus image files in the repo root. External dependencies load from CDNs: Google Fonts (Heebo) and Font Awesome 6.4.0 (icons such as `fab fa-whatsapp`).
+A static, Hebrew (RTL) marketing site for בר שירה דהן, an emotional therapist ("מטפלת רגשית"; never write "מאמנת" or "שיטת המגדלור") for teenage girls and women. There is no build step, package manager, linter or test suite. Two pages: `index.html` (teens/parents, the home page) and `women.html` (women, completely separate; each page's nav has a `.nav-switch` link to the other). They share `css/site.css` and `js/site.js`; images live in `images/`, plus `sitemap.xml` (both pages) and `robots.txt`. The only external dependency is Google Fonts (Heebo). Icons, the section waves (`#wave`, gold back layer set inline in the symbol because document CSS can't style `<use>` content) and the squiggle/lines are an inline SVG sprite at the top of each page's `<body>`, duplicated in both pages: change both. There is no logo any more: her photo (`images/avatar-*.jpg`, `.avatar`) is used everywhere; the hero photo sits in a `.gold-frame`. The old root images (`bar.jpg`, `shira.jpg`, `logo.*`, `rev*.jpeg`) are no longer referenced.
+
+> Note: some details below predate the two-page split (inline CSS/JS, `#women` section on the home page, `.duo` logo+photo). The current palette is the softer first design with stronger accents and gold; sections end in a `.wave` SVG coloured with the next section's background (`.to-*` classes).
 
 ## Deployment: commit/push only on explicit request
 
@@ -18,14 +20,16 @@ Any static file server from the repo root works; open `index.html` at `/`. On th
 
 ## Page architecture (index.html)
 
-- **Copy is written in feminine Hebrew** (addressing mothers / women: "צרי קשר", "בואי"). Keep new text and `aria-label`s in feminine form, not masculine or plural.
-- **Theme** lives in `:root` CSS variables (`--primary` #6e3e4d burgundy, `--secondary` #b89728 gold, `--accent`, `--light`, `--dark`). Use them instead of hard-coded colors.
-- **Text zoom**: font sizes are `calc(<size> * var(--zoom-level))`; headings use `!important` overrides. `increaseText()`/`decreaseText()` change `--zoom-level` between 0.85 and 1.4. New text styles must follow this pattern, or the accessibility zoom won't affect them.
-- **Accessibility widget** (`#accessMenu`, toggled by `toggleAccessMenu`): text zoom, high contrast (`body.contrast-aa`), grayscale (`body.grayscale`), reset. Any new section with its own background or text color needs matching `body.contrast-aa` rules.
-- **Header** `#mainHeader` is hidden off-screen (`top: -180px`) and gets `.visible` once `scrollY > 150`.
-- **Scroll-in animation**: elements with `.fade-in` get `.appear` from an IntersectionObserver.
-- **Reviews slider** `#reviewsSlider` shows screenshot images `rev1.jpeg`–`rev5.jpeg`; `scrollSlider(dir)` scrolls 310px per step, so keep that in step with the card width if cards change.
-- **Modals** (accessibility statement `#accessibilityModal`, privacy policy `#privacyModal`) open from footer links via `openModal(id)` / `closeModal(id)`; a click on the overlay closes them. Both are legal-content pages, so edit their wording only when asked.
-- **Contact**: there is no form. The WhatsApp link `https://wa.me/972523916024` repeats in the header CTA, the contact section, the final CTA and the floating button; the phone number also appears as plain text, `052-3916024` (`.phone-display` and the accessibility statement). If the number changes, update every occurrence.
-- Inline JS handlers (`onclick=`, `onkeypress=`) are used throughout; functions must stay global.
-- One responsive breakpoint: `@media (max-width: 768px)`.
+- **Copy is written in feminine Hebrew** (addressing mothers / women: "צרי קשר", "בואי"). Keep new text and `aria-label`s in feminine form, not masculine or plural. Do not invent credentials, prices, locations or methods: only use facts the user supplied.
+- **Sections, in order**: hero `#top`, "אולי זה מוכר לך" (`.feel`), about `#about`, teens `#teens`, how to start `#process`, women `#women` (linked from the header as "טיפול רגשי לנשים"), reviews `#reviews`, FAQ `#faq`, contact `#contact`, footer. One `<h1>` (hero); each section has an `<h2>`.
+- **Theme** lives in `:root` CSS variables (lead: `--rose`/`--terra`, secondary: `--sage`, accents: `--peach`/`--rose-smoke`; the `-deep` variants are for text and buttons so contrast stays AA; section backgrounds `--bg-pink`, `--bg-smoke`, `--bg-peach`, `--bg-sage`). WhatsApp buttons are `.btn-wa` (green), contact/primary buttons `.btn-primary` (terracotta to deep rose). Sections overlap with rounded tops (`--section-curve`). Use them instead of hard-coded colors.
+- **Text zoom**: `html { font-size: calc(100% * var(--zoom-level)) }`, and every font size is in `rem`, so `increaseText()`/`decreaseText()` (0.85 to 1.4) scale all text. Keep new font sizes in `rem`/`clamp(rem…)`, never `px`.
+- **Accessibility widget** (`#accessMenu`, `toggleAccessMenu`): text zoom, high contrast (`body.contrast-aa`, a generic rule that recolors every element), grayscale (`body.grayscale`), reset.
+- **Header brand** shows her photo (`images/avatar-*.jpg`) next to the logo (`.duo`), as do the about card and footer. The hamburger `#menuToggle` is the first child, so it sits on the right.
+- **Smart header** `#siteHeader` is always fixed; JS (passive scroll listener + `requestAnimationFrame`, 10px threshold) adds `.is-hidden` (translateY -100%) when scrolling down and removes it when scrolling up, near the top, while the mobile menu is open or when focus is inside it. Below 1100px the nav becomes a hamburger panel (`#menuToggle`, `aria-expanded`).
+- **Scroll-in animation**: elements with `.reveal` get `.appear` from an IntersectionObserver; hidden only when `<html>` has class `js`; disabled under `prefers-reduced-motion`.
+- **Reviews** are WhatsApp-style bubbles inside a CSS iPhone mockup (`.phone`, `#chat`). JS copies `#chatGroup` into `#chatGroupClone` (aria-hidden, inert) and slowly auto-scrolls `#chat` in a seamless loop; it pauses on hover/touch/focus, when off-screen, via `#chatPause`, and under `prefers-reduced-motion`. Clicking a bubble opens it in `#reviewModal`.
+- **Modals** (`#accessibilityModal`, `#privacyModal`, `#reviewModal`) use `openModal(id, opener)` / `closeModal(id)` (class `is-open`); overlay click and Escape close them. The accessibility statement and privacy policy are legal content: edit their wording only when asked.
+- **Contact**: no form. Every WhatsApp link is `https://wa.me/972523916024` with `data-wa="general|teen|women"`; JS appends the matching prefilled message. Phone links use `tel:+972523916024` and the display text `052-3916024`. If the number changes, update every occurrence (including the JSON-LD and the JS `phone` variable).
+- **SEO**: title, description, canonical, Open Graph (`images/og-image.jpg`), Person JSON-LD. Update `<lastmod>` in `sitemap.xml` when content changes.
+- Inline `onclick=` handlers are used for the modals and accessibility menu; those functions must stay global.

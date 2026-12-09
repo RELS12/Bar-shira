@@ -2,884 +2,483 @@
 <html lang="he" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>בר שירה דהן - מאמנת רגשית לנשים ונערות</title>
-    <!-- הוספת תיאור האתר עבור מנועי החיפוש של גוגל -->
-    <meta name="description" content="בר שירה דהן - מאמנת רגשית לנשים ונערות. מרגישה שעובר על הבת שלך משהו ולא יודעת איך לעזור? בואי למצוא את הדרך הנכונה להיות שם בשבילה.">
-    <!-- הוספת סמל האתר (Favicon) -->
-    <link rel="icon" href="logo.png" type="image/png">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary: #6e3e4d; 
-            --secondary: #b89728; 
-            --accent: #faedf2;
-            --light: #fff8fa;
-            --dark: #1f212d;
-            --text-color: #222222; 
-            --white: #FFFFFF;
-            --zoom-level: 1; /* משתנה דינמי להגדלה/הקטנה של טקסטים */
-        }
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Heebo', sans-serif;
-        }
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>בר שירה דהן | מטפלת רגשית לנערות ומתבגרות</title>
+    <meta name="description" content="בר שירה דהן, מטפלת רגשית ובעלת תואר MA בחינוך. ליווי רגשי לנערות ולמתבגרות, עם קשר והדרכה להורים. מרחב בטוח להקשבה, הבנה ותהליך אישי. לשיחה: 052-3916024">
+    <link rel="canonical" href="https://rels12.github.io/Bar-shira/">
+    <meta name="theme-color" content="#F7EFE7">
 
-        a:focus, button:focus {
-            outline: 3px solid var(--secondary) !important;
-            outline-offset: 3px !important;
-        }
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="he_IL">
+    <meta property="og:site_name" content="בר שירה דהן – מטפלת רגשית">
+    <meta property="og:title" content="בר שירה דהן | מטפלת רגשית לנערות ומתבגרות">
+    <meta property="og:description" content="מרחב בטוח שבו רואים אותה, מקשיבים לה ומאפשרים לה לעבור תהליך אישי.">
+    <meta property="og:url" content="https://rels12.github.io/Bar-shira/">
+    <meta property="og:image" content="https://rels12.github.io/Bar-shira/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="בר שירה דהן – מטפלת רגשית">
+    <meta name="twitter:card" content="summary_large_image">
 
-        body {
-            background-color: var(--light);
-            color: var(--text-color);
-            line-height: 1.8;
-            overflow-x: hidden;
-            font-size: calc(1rem * var(--zoom-level));
-            transition: font-size 0.2s ease;
-        }
+    <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="images/favicon-192.png">
 
-        /* החלת רמת ההגדלה/הקטנה על טקסטים ואלמנטים מבלי לפגוע בלוגו ובצורות העגולות */
-        .page-wrapper p, .page-wrapper span, .page-wrapper a, .page-wrapper li, .page-wrapper label {
-            font-size: calc(1rem * var(--zoom-level));
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="images/bar-shira-dahan-700.jpg" imagesrcset="images/bar-shira-dahan-460.jpg 460w, images/bar-shira-dahan-700.jpg 700w, images/bar-shira-dahan-1000.jpg 1000w" imagesizes="(min-width: 960px) 430px, 62vw" fetchpriority="high">
+    <link rel="stylesheet" href="css/site.css">
+    <script>document.documentElement.classList.add('js');</script>
 
-        h1 { font-size: calc(2.4rem * var(--zoom-level)) !important; }
-        h2 { font-size: calc(2rem * var(--zoom-level)) !important; }
-        h3 { font-size: calc(1.3rem * var(--zoom-level)) !important; }
-
-        /* מעטפת ראשית לתוכן האתר */
-        .page-wrapper {
-            width: 100%;
-            min-height: 100vh;
-        }
-
-        /* Header דינמי ענק ובולט בגלילה */
-        header {
-            background: rgba(250, 237, 242, 0.98);
-            backdrop-filter: blur(8px);
-            box-shadow: 0 6px 25px rgba(110, 62, 77, 0.2);
-            position: fixed;
-            top: -180px;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 5%;
-            border-bottom: 3px solid #e8c5d1;
-            transition: top 0.4s ease-in-out;
-        }
-        header.visible {
-            top: 0;
-        }
-
-        .header-logo-container {
-            display: flex;
-            align-items: center;
-            gap: 20px;
-        }
-        
-        /* שמירה על לוגו עגול ויפה בלי שום עיוות */
-        .header-logo-img {
-            height: 120px; 
-            width: 120px;
-            min-width: 120px;
-            min-height: 120px;
-            object-fit: cover;
-            object-position: center;
-            border-radius: 50% !important;
-            border: 4px solid var(--secondary);
-            background-color: var(--white);
-            box-shadow: 0 6px 20px rgba(184, 151, 40, 0.4);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .header-logo-img:hover {
-            transform: scale(1.08) rotate(3deg);
-            box-shadow: 0 10px 30px rgba(184, 151, 40, 0.7);
-        }
-
-        .header-logo-text {
-            font-size: calc(2.2rem * var(--zoom-level)); 
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .cta-header {
-            background-color: var(--primary);
-            color: var(--white);
-            padding: 12px 28px;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: background 0.3s;
-            box-shadow: 0 4px 12px rgba(110, 62, 77, 0.2);
-        }
-        .cta-header:hover {
-            background-color: #552f3b;
-        }
-        
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, rgba(250, 237, 242, 0.95) 0%, rgba(184, 151, 40, 0.15) 100%);
-            padding: 80px 5% 90px 5%;
-            text-align: center;
-            position: relative;
-        }
-        .hero-face-container {
-            margin-bottom: 30px;
-        }
-        
-        /* תמונת הפרופיל העגולה של בר */
-        .hero-face-img {
-            height: 220px; 
-            width: 220px;
-            min-width: 220px;
-            min-height: 220px;
-            object-fit: cover;
-            object-position: center top;
-            border-radius: 50% !important;
-            border: 6px solid var(--secondary);
-            box-shadow: 0 12px 35px rgba(184, 151, 40, 0.5), 0 6px 20px rgba(110, 62, 77, 0.25);
-            background-color: var(--white);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-        .hero-face-img:hover {
-            transform: scale(1.08) rotate(-2deg);
-            box-shadow: 0 20px 45px rgba(184, 151, 40, 0.75), 0 10px 25px rgba(110, 62, 77, 0.35);
-        }
-
-        .hero h1 {
-            color: var(--primary);
-            margin-bottom: 20px;
-            font-weight: 800;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-            word-break: normal;
-            overflow-wrap: break-word;
-        }
-        .hero p {
-            color: var(--dark);
-            max-width: 750px;
-            margin: 0 auto 20px auto;
-            font-weight: 500;
-        }
-        .btn-main {
-            display: inline-block;
-            background: linear-gradient(135deg, var(--secondary) 0%, #96771b 100%);
-            color: var(--white);
-            padding: 14px 35px;
-            border-radius: 35px;
-            font-weight: 700;
-            text-decoration: none;
-            box-shadow: 0 4px 15px rgba(184, 151, 40, 0.4);
-            transition: transform 0.2s, opacity 0.2s;
-        }
-        .btn-main:hover {
-            transform: translateY(-2px);
-            opacity: 0.95;
-        }
-
-        .section {
-            padding: 90px 10%;
-            position: relative;
-        }
-        .section.alt {
-            background-color: var(--white);
-        }
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
-        .container-wide {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-        h2 {
-            color: var(--primary);
-            margin-bottom: 30px;
-            text-align: center;
-            font-weight: 700;
-        }
-        .section p {
-            margin-bottom: 20px;
-            color: #2c2c2c;
-        }
-        
-        .highlight-box {
-            background: var(--accent);
-            border-right: 5px solid var(--secondary);
-            padding: 30px;
-            border-radius: 8px;
-            margin: 40px 0;
-            box-shadow: 0 4px 15px rgba(184, 151, 40, 0.1);
-        }
-        .highlight-box p {
-            font-weight: 600;
-            color: var(--primary);
-            margin: 0;
-        }
-
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-            margin-top: 40px;
-        }
-        .card {
-            background: var(--white);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(110, 62, 77, 0.08);
-            border-top: 4px solid var(--secondary);
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 30px rgba(110, 62, 77, 0.15);
-        }
-        .card i {
-            font-size: 2.5rem;
-            color: var(--secondary);
-            margin-bottom: 15px;
-        }
-        .card h3 {
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-        .card p {
-            color: #444;
-            margin: 0;
-        }
-
-        /* גלריית שורה אחת עם גלילה נקייה וחצים צפים */
-        .slider-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-            margin-top: 30px;
-            margin-bottom: 40px;
-        }
-        .screenshots-scroll-container {
-            display: flex;
-            gap: 25px;
-            overflow-x: auto;
-            scroll-behavior: smooth;
-            padding: 10px 5px;
-            width: 100%;
-            scrollbar-width: none;
-        }
-        .screenshots-scroll-container::-webkit-scrollbar {
-            display: none;
-        }
-        .screenshot-card {
-            flex: 0 0 280px;
-            background: var(--white);
-            padding: 15px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(110, 62, 77, 0.12);
-            border: 2px solid #e8c5d1;
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-        .screenshot-card:hover {
-            transform: translateY(-5px);
-        }
-        .screenshot-card img {
-            width: 100%;
-            height: auto;
-            border-radius: 10px;
-            object-fit: contain;
-            max-height: 480px;
-        }
-
-        .slider-btn {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: var(--primary);
-            color: var(--white);
-            border: 2px solid var(--secondary);
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transition: background 0.3s, transform 0.3s;
-        }
-        .slider-btn:hover {
-            background: var(--secondary);
-            transform: translateY(-50%) scale(1.1);
-        }
-        .slider-btn.prev {
-            right: -22px;
-        }
-        .slider-btn.next {
-            left: -22px;
-        }
-
-        .bio-section {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 40px;
-        }
-        .bio-content {
-            flex: 1;
-            min-width: 280px;
-        }
-        .bio-image {
-            flex: 1;
-            min-width: 280px;
-            text-align: center;
-        }
-        
-        .bio-image img {
-            width: 100%;
-            max-width: 380px;
-            height: auto;
-            object-fit: contain;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(110, 62, 77, 0.2);
-            border: 4px solid var(--secondary);
-            background-color: #faf2f5;
-            margin: 0 auto;
-            filter: contrast(1.08) brightness(1.02);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-        }
-        .bio-image img:hover {
-            transform: scale(1.04);
-            box-shadow: 0 18px 40px rgba(184, 151, 40, 0.5), 0 8px 20px rgba(110, 62, 77, 0.25);
-        }
-
-        .faq-container {
-            margin-top: 40px;
-        }
-        .faq-item {
-            background: var(--white);
-            padding: 20px 25px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
-            border-right: 4px solid var(--primary);
-        }
-        .faq-item h4 {
-            color: var(--primary);
-            margin-bottom: 8px;
-        }
-        .faq-item p {
-            color: #444;
-            margin: 0;
-        }
-
-        .contact-box {
-            background: var(--white);
-            padding: 40px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(110, 62, 77, 0.1);
-            margin-top: 50px;
-            text-align: center;
-            border-top: 4px solid var(--secondary);
-        }
-        .contact-box h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
-        .contact-box p {
-            color: #444;
-            margin-bottom: 25px;
-        }
-        .phone-display {
-            font-weight: 700;
-            color: var(--primary);
-            direction: ltr;
-            display: inline-block;
-            background: var(--light);
-            padding: 10px 25px;
-            border-radius: 50px;
-            margin-top: 10px;
-            border: 1px solid #e8c5d1;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
-        }
-
-        .cta-section {
-            background: linear-gradient(135deg, var(--primary) 0%, #44242f 100%);
-            color: var(--white);
-            text-align: center;
-            padding: 90px 5%;
-            position: relative;
-        }
-        .cta-section h2 {
-            color: var(--white);
-            margin-bottom: 20px;
-        }
-        .cta-section p {
-            margin-bottom: 30px;
-            opacity: 0.95;
-        }
-        .cta-section .btn-main {
-            background: linear-gradient(135deg, var(--secondary) 0%, #96771b 100%);
-            color: var(--white);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-        }
-        .fade-in.appear {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .wave-divider {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            overflow: hidden;
-            line-height: 0;
-            transform: rotate(180deg);
-        }
-        .wave-divider svg {
-            position: relative;
-            display: block;
-            width: calc(100% + 1.3px);
-            height: 45px;
-        }
-        .wave-divider .shape-fill {
-            fill: #FFFFFF;
-        }
-        .wave-divider-alt {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            overflow: hidden;
-            line-height: 0;
-            transform: rotate(180deg);
-        }
-        .wave-divider-alt svg {
-            position: relative;
-            display: block;
-            width: calc(100% + 1.3px);
-            height: 45px;
-        }
-        .wave-divider-alt .shape-fill {
-            fill: var(--accent);
-        }
-
-        footer {
-            background: var(--dark);
-            color: var(--white);
-            text-align: center;
-            padding: 30px 5%;
-        }
-        .footer-links {
-            margin-top: 15px;
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-        .footer-links a {
-            color: #ffdf6d;
-            text-decoration: underline;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-        .footer-links a:hover {
-            color: #ffffff;
-        }
-
-        /* כפתור נגישות בצד ימין למטה - נעול במקום */
-        .accessibility-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background-color: var(--primary);
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            z-index: 2000;
-            cursor: pointer;
-            border: 2px solid var(--secondary);
-            transition: transform 0.3s;
-        }
-        .accessibility-btn:hover {
-            transform: scale(1.1);
-        }
-
-        .accessibility-menu {
-            position: fixed;
-            bottom: 100px;
-            right: 30px;
-            background: white;
-            padding: 20px;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-            z-index: 2000;
-            width: 280px;
-            display: none;
-            border: 2px solid var(--secondary);
-            text-align: right;
-        }
-        .accessibility-menu h4 {
-            color: var(--primary);
-            margin-bottom: 12px;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 5px;
-        }
-        .accessibility-menu button {
-            display: block;
-            width: 100%;
-            padding: 9px 12px;
-            margin-bottom: 8px;
-            background: var(--light);
-            border: 1px solid #e8c5d1;
-            border-radius: 8px;
-            color: var(--text-color);
-            cursor: pointer;
-            font-weight: 600;
-            transition: background 0.2s;
-            text-align: right;
-        }
-        .accessibility-menu button:hover {
-            background: var(--accent);
-            color: var(--primary);
-        }
-
-        body.contrast-aa {
-            background-color: #000000 !important;
-            color: #ffff00 !important;
-        }
-        body.contrast-aa header, body.contrast-aa .section.alt, body.contrast-aa .card, body.contrast-aa .contact-box, body.contrast-aa footer {
-            background-color: #121212 !important;
-            color: #ffff00 !important;
-            border-color: #ffff00 !important;
-        }
-        body.contrast-aa p, body.contrast-aa h1, body.contrast-aa h2, body.contrast-aa h3, body.contrast-aa h4, body.contrast-aa span {
-            color: #ffff00 !important;
-        }
-        body.contrast-aa a {
-            color: #00ffff !important;
-        }
-
-        /* החלת גווני האפור על המעטפת בלבד כך שהכפתורים הצפים יישארו במקום */
-        body.grayscale .page-wrapper {
-            filter: grayscale(100%) !important;
-        }
-
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.6);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 3000;
-            padding: 20px;
-        }
-        .modal-content {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            max-width: 600px;
-            width: 100%;
-            max-height: 80vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-            text-align: right;
-        }
-        .modal-content h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
-        .modal-content p, .modal-content ul {
-            margin-bottom: 12px;
-            line-height: 1.6;
-            color: #333;
-        }
-        .modal-content ul {
-            padding-right: 20px;
-        }
-        .close-modal {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: none;
-            border: none;
-            font-size: 1.6rem;
-            cursor: pointer;
-            color: var(--primary);
-        }
-
-        @keyframes pulseWhatsApp {
-            0% { transform: scale(1); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
-            50% { transform: scale(1.1); box-shadow: 0 6px 25px rgba(37, 211, 102, 0.7); }
-            100% { transform: scale(1); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
-        }
-
-        /* כפתור וואטסאפ צף בצד שמאל למטה - נעול במקום */
-        .whatsapp-float {
-            position: fixed;
-            bottom: 30px;
-            left: 30px;
-            background-color: #25d366;
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 30px;
-            z-index: 1000;
-            animation: pulseWhatsApp 2s infinite ease-in-out;
-            transition: transform 0.3s;
-        }
-        .whatsapp-float:hover {
-            transform: scale(1.15);
-        }
-
-        @media (max-width: 768px) {
-            .section { padding: 50px 5%; }
-        }
-    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "בר שירה דהן",
+        "jobTitle": "מטפלת רגשית",
+        "description": "מטפלת רגשית, אשת חינוך ובעלת תואר MA בחינוך. ליווי רגשי לנערות ולמתבגרות, וטיפול רגשי לנשים.",
+        "url": "https://rels12.github.io/Bar-shira/",
+        "image": "https://rels12.github.io/Bar-shira/images/bar-shira-dahan-1000.jpg",
+        "telephone": "+972-52-391-6024",
+        "knowsLanguage": "he"
+    }
+    </script>
 </head>
 <body>
+    <!-- אייקונים (SVG פנימי) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.070 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.910a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.780 0L12 5.67l-1.06-1.060a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+        <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-double" viewBox="0 0 24 24"><path d="m2 12.5 4 4L15 7.5M10 15.5l1 1L20 7.5"/></symbol>
+        <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5-12-7.5z"/></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M8.5 21l3.5-6.5 3.5 6.5"/></symbol>
+        <!-- גלים בין אזורים וקו גלי -->
+        <symbol id="wave" viewBox="0 0 1440 80" preserveAspectRatio="none"><path style="fill:#E6CC8A;opacity:.55" d="M0,40 C300,10 640,8 960,30 C1180,46 1330,50 1440,40 L1440,80 L0,80 Z"/><path d="M0,50 C300,22 640,20 960,42 C1180,58 1330,62 1440,52 L1440,80 L0,80 Z"/></symbol>
+        <symbol id="squiggle" viewBox="0 0 120 14"><path d="M2 7 C 12 1, 22 1, 32 7 S 52 13, 62 7 S 82 1, 92 7 S 112 13, 118 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    </svg>
 
-    <!-- מעטפת לכל תוכן האתר -->
+    <a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
+
+    <!-- תפריט עליון חכם. כפתור התפריט בצד ימין -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="פתיחת תפריט">
+                <svg class="i i-open" aria-hidden="true"><use href="#i-menu"/></svg>
+                <svg class="i i-close" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
+
+            <a href="#top" class="brand" aria-label="בר שירה דהן – לראש העמוד">
+                <img class="avatar" src="images/avatar-120.jpg" alt="" width="54" height="54">
+                <span class="brand-text">
+                    <span class="brand-name">בר שירה דהן</span>
+                    <span class="brand-role">מטפלת רגשית</span>
+                </span>
+            </a>
+
+            <nav class="main-nav" id="mainNav" aria-label="ניווט ראשי">
+                <ul>
+                    <li><a href="#about">היכרות</a></li>
+                    <li><a href="#teens">ליווי לנערות</a></li>
+                    <li><a href="#process">איך מתחילים</a></li>
+                    <li><a href="#reviews">המלצות</a></li>
+                    <li><a href="#faq">שאלות נפוצות</a></li>
+                    <li><a href="women.html" class="nav-switch">טיפול רגשי לנשים</a></li>
+                    <li class="nav-cta"><a href="#contact">צרי קשר</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://wa.me/972523916024" data-wa="teen" class="btn btn-primary header-cta" target="_blank" rel="noopener">
+                <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+                בואי נדבר
+            </a>
+            <a href="tel:+972523916024" class="header-call" aria-label="חיוג לבר שירה: 052-3916024">
+                <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+            </a>
+        </div>
+    </header>
+
     <div class="page-wrapper">
-        <header id="mainHeader">
-            <div class="header-logo-container">
-                <img src="logo.jpg" alt="לוגו בר שירה דהן" class="header-logo-img">
-                <div class="header-logo-text">בר שירה דהן</div>
-            </div>
-            <a href="https://wa.me/972523916024" class="cta-header" target="_blank" aria-label="צרי קשר"><i class="fab fa-whatsapp"></i> צרי קשר</a>
-        </header>
+        <main id="main" tabindex="-1">
 
-        <main>
-            <section class="hero">
-                <div class="container fade-in">
-                    <div class="hero-face-container">
-                        <img src="bar.jpg" alt="תמונת דיוקן של בר שירה דהן" class="hero-face-img">
+            <!-- ===== אזור פתיחה ===== -->
+            <section class="hero" id="top" aria-labelledby="hero-title">
+                <div class="container hero-grid">
+                    <div class="hero-text">
+                        <p class="eyebrow">ליווי רגשי לנערות ולמתבגרות</p>
+                        <h1 id="hero-title">מרגישה שעובר על <span class="hl">הבת שלך</span> משהו, <span class="soft">ולא תמיד יודעת איך לעזור לה?</span></h1>
+                        <p class="lead">לפעמים מאחורי השתיקה, הכעס או ההתרחקות מסתתר עולם רגשי שלם, שמחכה שמישהו יראה, יקשיב ויבין. אני כאן כדי ליצור עבורה מרחב בטוח לתהליך רגשי, וללוות גם אותך בדרך.</p>
+                        <div class="btn-row">
+                            <a href="https://wa.me/972523916024" data-wa="teen" class="btn btn-primary" target="_blank" rel="noopener">
+                                <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+                                בואי נדבר בוואטסאפ
+                            </a>
+                            <a href="#about" class="btn btn-ghost">נעים להכיר</a>
+                        </div>
                     </div>
 
-                    <h1>מרגישה שעובר על הבת שלך משהו, ולא תמיד יודעת איך לעזור לה?</h1>
-                    <p>את רואה אותה מתמודדת עם קשיים שמשפיעים על החיים שלה, ורוצה למצוא את הדרך הנכונה להיות שם בשבילה.</p>
-                    <p>לפעמים זו חרדה, לפעמים קושי חברתי, התנהגות שמדאיגה אותך, התמכרות או מצוקה שהיא אפילו לא מצליחה לבטא במילים.</p>
-                    <p>את מנסה לעזור, מחפשת תשובות, ולפעמים גם שואלת את עצמך אם יכולת לעשות משהו אחרת.</p>
-                    <p>את רק רוצה להבין מה עובר עליה, להגיע אליה באמת, ולעזור לה לצאת מהמקום שבו היא נמצאת.</p>
-                    
-                    <div class="highlight-box" style="text-align: right; margin: 30px auto;">
-                        <p>ואת מנסה לעזור. מדברת איתה, מעודדת, מחפשת פתרונות. לפעמים את חסרת אונים, לפעמים מתוסכלת, ובעיקר חושבת "מה אני עושה לא בסדר".</p>
+                    <div class="hero-photo">
+                        <div class="gold-frame">
+                            <img src="images/bar-shira-dahan-700.jpg"
+                                 srcset="images/bar-shira-dahan-460.jpg 460w, images/bar-shira-dahan-700.jpg 700w, images/bar-shira-dahan-1000.jpg 1000w"
+                                 sizes="(min-width: 960px) 430px, 62vw"
+                                 width="700" height="875" fetchpriority="high"
+                                 alt="בר שירה דהן – מטפלת רגשית, בקליניקה">
+                        </div>
+                        <div class="hero-badge" aria-hidden="true">
+                            <strong>בר שירה דהן</strong>
+                            מטפלת רגשית
+                        </div>
                     </div>
-                    
-                    <p>את רק רוצה לראות אותה בטוחה בעצמה, חופשייה, שמחה. ואת רוצה לדעת שאת עושה כל מה שאפשר כדי לעזור לה.</p>
                 </div>
-                <div class="wave-divider">
-                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
-                    </svg>
-                </div>
+                <svg class="wave to-white" aria-hidden="true"><use href="#wave"/></svg>
             </section>
 
-            <section class="section alt" style="position: relative;">
-                <div class="container fade-in">
-                    <h2>אבל מה אם הדרך לעזור לה היא לא לנסות להעלים את החרדה, אלא להבין מה עומד מאחוריה?</h2>
-                    <p>בעבודה איתי בקליניקה אנחנו מקשיבות למה שדפוס המצוקה הזה מספר לנו, ומנסות להגיע אל המקור הפנימי של המצוקה. אל המקומות הפצועים שעדיין מבקשים מענה וריפוי.</p>
-                    <p>ואז כשהבת שלך מקבלת הזדמנות להבין מה קורה בתוכה ולרפא את מה שעומד בשורש הקושי, נפתחת אפשרות לשינוי עמוק יותר. לא רק בהתמודדות עם החרדה, ולא רק בהתנהגות, אלא גם בתחושה שלה כלפי עצמה וביכולת שלה לחיות את החיים שהיא רוצה, בדימוי העצמי ותחושת המסוגלות שלה.</p>
+            <!-- ===== אולי זה מוכר לך ===== -->
+            <section class="section feel" aria-labelledby="feel-title">
+                <div class="container">
+                    <div class="feel-grid reveal">
+                        <div class="feel-text">
+                            <p class="eyebrow">אולי זה מוכר לך</p>
+                            <h2 id="feel-title">את רואה אותה מתמודדת, ורוצה למצוא את <span class="hl">הדרך הנכונה</span> להיות שם בשבילה</h2>
+                            <p>לפעמים זו חרדה, לפעמים קושי חברתי, התנהגות שמדאיגה אותך, התמכרות או מצוקה שהיא אפילו לא מצליחה לבטא במילים.</p>
+                            <p>את מנסה לעזור, מחפשת תשובות, ולפעמים גם שואלת את עצמך אם יכולת לעשות משהו אחרת. את רק רוצה להבין מה עובר עליה, להגיע אליה באמת, ולעזור לה לצאת מהמקום שבו היא נמצאת.</p>
+                        </div>
+                        <div class="quote-card">
+                            <p>ואת מנסה לעזור. מדברת איתה, מעודדת, מחפשת פתרונות. לפעמים את חסרת אונים, לפעמים מתוסכלת, ובעיקר חושבת "מה אני עושה לא בסדר".</p>
+                            <p>את רק רוצה לראות אותה בטוחה בעצמה, חופשייה, שמחה. ואת רוצה לדעת שאת עושה כל מה שאפשר כדי לעזור לה.</p>
+                        </div>
+                    </div>
+
+                    <div class="turn reveal">
+                        <h2>אבל מה אם הדרך לעזור לה היא לא לנסות להעלים את החרדה, אלא להבין מה עומד מאחוריה?</h2>
+                        <p>בעבודה איתי בקליניקה אנחנו מקשיבות למה שדפוס המצוקה הזה מספר לנו, ומנסות להגיע אל המקור הפנימי של המצוקה. אל המקומות הפצועים שעדיין מבקשים מענה וריפוי.</p>
+                        <p>וכשהבת שלך מקבלת הזדמנות להבין מה קורה בתוכה ולרפא את מה שעומד בשורש הקושי, נפתחת אפשרות לשינוי עמוק יותר. לא רק בהתמודדות עם החרדה, ולא רק בהתנהגות, אלא גם בתחושה שלה כלפי עצמה, בדימוי העצמי, בתחושת המסוגלות שלה וביכולת שלה לחיות את החיים שהיא רוצה.</p>
+                    </div>
                 </div>
-                <div class="wave-divider-alt">
-                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
-                    </svg>
-                </div>
+                <svg class="wave to-cream" aria-hidden="true"><use href="#wave"/></svg>
             </section>
 
-            <section class="section" style="position: relative;">
-                <div class="container bio-section fade-in">
-                    <div class="bio-content">
-                        <h2>נעים להכיר, אני בר שירה דהן</h2>
-                        <p><strong>מאמנת רגשית בשיטת המגדלור, אשת חינוך ומדריכת כלות.</strong></p>
+            <!-- ===== היכרות ===== -->
+            <section class="section about" id="about" aria-labelledby="about-title">
+                <div class="container about-grid">
+                    <aside class="about-aside reveal">
+                        <div class="about-card">
+                            <img class="avatar" src="images/avatar-320.jpg" width="150" height="150" alt="בר שירה דהן" loading="lazy">
+                            <p>להאיר את האור הפנימי</p>
+                            <ul class="tags" aria-label="השכלה ותחומי עיסוק">
+                                <li>מטפלת רגשית</li>
+                                <li>אשת חינוך</li>
+                                <li>תואר MA בחינוך</li>
+                                <li>מדריכת כלות</li>
+                            </ul>
+                        </div>
+                        <p class="pull">מאחורי מה שנראה כמו חוצפה, אדישות או חוסר אחריות, מסתתר עולם שלם שמבקש שיבינו אותו.</p>
+                    </aside>
+
+                    <div class="about-text reveal">
+                        <p class="eyebrow">נעים להכיר</p>
+                        <h2 id="about-title">אני <span class="hl">בר שירה דהן</span></h2>
                         <p>לאורך השנים פגשתי ועבדתי עם מאות נערות, ושוב ושוב נוצר בינינו חיבור אחר. עמוק, משמעותי, כזה שנשאר עם שתינו גם הרבה אחרי שהמפגש הסתיים.</p>
-                        <p>גיליתי שוב ושוב עד כמה עמוק החיבור שנוצר כשנערה מרגישה שמישהו רואה אותה. לא רק את ההתנהגות שלה, את התגובות או את מה שהסביבה מתקשה להבין - אלא את הלב שלה. את מה שכואב, את מה שמפחיד, את מה שהיא לא תמיד יודעת להסביר בעצמה. בלי שיפוטיות.</p>
-                        <p>בעצם מאחורי מה שנראה כמו חוצפה, אדישות או חוסר אחריות, מסתתר עולם שלם שמבקש שיבינו אותו.</p>
+                        <p>גיליתי עד כמה עמוק החיבור שנוצר כשנערה מרגישה שמישהו רואה אותה. לא רק את ההתנהגות שלה, את התגובות או את מה שהסביבה מתקשה להבין, אלא את הלב שלה. את מה שכואב, את מה שמפחיד, את מה שהיא לא תמיד יודעת להסביר בעצמה. בלי שיפוטיות.</p>
                         <p>מתוך השליחות שאני חשה בכל הגוף שלי, בחרתי ללוות נערות בתהליכים רגשיים עמוקים ומרפאים.</p>
-                        <p>בקליניקה שלי, נערה לא צריכה להוכיח שהיא בסדר או להצדיק את עצמה. יש לה מקום לעצור, להקשיב לעצמה, להבין מה באמת עובר עליה ולגלות מה עומד מאחורי הדפוסים שמנהלים אותה.</p>
-                        <p>אני רוצה שכל נערה שמגיעה אליי תרגיש שהיא לא צריכה להסביר את עצמה בלי סוף, ולא צריכה להוכיח שהיא לא מה שחושבים עליה.</p>
+                        <p class="pull">בקליניקה שלי, נערה לא צריכה להוכיח שהיא בסדר או להצדיק את עצמה.</p>
+                        <p>יש לה מקום לעצור, להקשיב לעצמה, להבין מה באמת עובר עליה ולגלות מה עומד מאחורי הדפוסים שמנהלים אותה. אני רוצה שכל נערה שמגיעה אליי תרגיש שהיא לא צריכה להסביר את עצמה בלי סוף, ולא צריכה להוכיח שהיא לא מה שחושבים עליה.</p>
                         <p>שיש מישהי שרוצה באמת להבין אותה. לראות את הלב שלה, גם כשהיא בעצמה כבר קצת איבדה קשר איתו.</p>
                         <p>ומתוך החיבור הזה, יחד עם הידע המקצועי והעבודה הרגשית, אפשר להתחיל להגיע לשורש הקושי, לאפשר ריפוי פנימי ולגלות מחדש את מי שהיא.</p>
-                        <p style="margin-top: 20px; font-weight: 700; color: var(--primary);">בר שירה ❤️</p>
-                    </div>
-                    <div class="bio-image">
-                        <img src="shira.jpg" alt="תמונת דיוקן של בר שירה דהן עם פרטים">
+                        <p class="signature">בר שירה <span aria-hidden="true">🤍</span></p>
                     </div>
                 </div>
-                <div class="wave-divider">
-                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
-                    </svg>
-                </div>
+                <svg class="wave to-rose" aria-hidden="true"><use href="#wave"/></svg>
             </section>
 
-            <section class="section alt" style="position: relative;">
-                <div class="container fade-in">
-                    <h2>במה אנחנו מתרכזות בתהליך?</h2>
-                    <div class="cards-grid">
-                        <div class="card">
-                            <i class="fas fa-seedling" aria-hidden="true"></i>
+            <!-- ===== ליווי רגשי לנערות ===== -->
+            <section class="section teens" id="teens" aria-labelledby="teens-title">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <p class="eyebrow">ליווי רגשי לנערות ולמתבגרות</p>
+                        <h2 id="teens-title">בתהליך נוכל לגעת בהתמודדויות שונות כמו:</h2>
+                        <svg class="squiggle" aria-hidden="true"><use href="#squiggle"/></svg>
+                    </div>
+
+                    <ul class="signs reveal">
+                        <li>תחושה שלא מבינים אותה</li>
+                        <li>קושי לבטא רגשות</li>
+                        <li>חרדה</li>
+                        <li>סערה פנימית</li>
+                        <li>חוסר ביטחון</li>
+                        <li>התרחקות או הסתגרות</li>
+                        <li>קשיים חברתיים</li>
+                        <li>עומס רגשי</li>
+                        <li>תחושת בדידות</li>
+                    </ul>
+                    <p class="signs-note reveal">אשר נגיעה בכל אחד מהם פותח חלון לאפשרויות חדשות עבור ביתך</p>
+
+                    <h3 class="sub-title reveal">במה אנחנו מתרכזות בתהליך?</h3>
+                    <svg class="squiggle" aria-hidden="true"><use href="#squiggle"/></svg>
+                    <div class="cards">
+                        <article class="card reveal">
+                            <div class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-sprout"/></svg></div>
                             <h3>להגיע לשורש הקושי</h3>
-                            <p>להבין מה עומד מאחורי הרגשות וההתנהגויות ולזהות את מה שמונע מהנערה להתקדם.</p>
-                        </div>
-                        <div class="card">
-                            <i class="fas fa-heart" aria-hidden="true"></i>
+                            <p>להבין מה עומד מאחורי הרגשות וההתנהגויות, ולזהות את מה שמונע מהנערה להתקדם.</p>
+                        </article>
+                        <article class="card reveal">
+                            <div class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-heart"/></svg></div>
                             <h3>מרחב רגשי בטוח</h3>
                             <p>מקום שבו אפשר להיפתח, לגעת גם במקומות הכואבים ולהרגיש שרואים אותה באמת, בלי שיפוטיות.</p>
-                        </div>
-                        <div class="card">
-                            <i class="fas fa-hands-helping" aria-hidden="true"></i>
+                        </article>
+                        <article class="card reveal">
+                            <div class="card-icon"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg></div>
                             <h3>שינוי שמתחיל מבפנים</h3>
-                            <p>תהליך שמאפשר לנערה לשנות דפוסים מעכבים, לחזק את הביטחון בעצמה ולגלות בעצמה כוחות חדשים.</p>
-                        </div>
+                            <p>תהליך שמאפשר לנערה לשנות דפוסים מעכבים, לחזק את הביטחון בעצמה ולהאיר את הכוחות הקיימים בה.</p>
+                        </article>
+                    </div>
+
+                    <div class="section-cta reveal">
+                        <p>מזמינה אותך לקבוע שיחה ראשונית ללא התחייבות</p>
+                        <a href="https://wa.me/972523916024" data-wa="teen" class="btn btn-primary" target="_blank" rel="noopener">
+                            <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+                            אני רוצה לשמוע עוד
+                        </a>
                     </div>
                 </div>
-                <div class="wave-divider-alt">
-                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
-                    </svg>
-                </div>
+                <svg class="wave to-sage" aria-hidden="true"><use href="#wave"/></svg>
             </section>
 
-            <section class="section">
-                <div class="container fade-in">
-                    <h2>שאלות נפוצות</h2>
-                    <div class="faq-container">
-                        <div class="faq-item">
-                            <h4>איך יודעים שהגיע הזמן להתחיל תהליך אימון רגשי?</h4>
-                            <p>כאשר את רואה שהבת שלך מתמודדת לאורך זמן עם קושי רגשי, חברתי, סגירות פתאומית, תסכול עמוק או חרדה שמשפיעים על השמחה והתפקוד היומיומי שלה, זה הזמן לתת לה את המעטפת המקצועית שתעזור לה לצמוח.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h4>האם יש שיתוף פעולה והדרכה להורים במהלך התהליך?</h4>
-                            <p>בהחלט. הקשר עם ההורים הוא עוגן חשוב ביותר. אנחנו מקיימות שיחות ועדכונים שוטפים כדי לוודא שאתם כהורים יודעים איך לחזק ולתמוך בה גם בבית.</p>
-                        </div>
-                        <div class="faq-item">
-                            <h4>כמה זמן נמשך כל מפגש ומה אורך התהליך?</h4>
-                            <p>אורך מפגש הוא כשעה, ותהליך אימון מותאם אישית לקצב של הנערה ולצרכים הייחודיים שלה.</p>
-                        </div>
+            <!-- ===== איך מתחילים ===== -->
+            <section class="section process" id="process" aria-labelledby="process-title">
+                <div class="container">
+                    <div class="section-head reveal">
+                        <p class="eyebrow">איך מתחילים</p>
+                        <h2 id="process-title">הדרך מתחילה <span class="hl">בשיחה אחת</span></h2>
+                        <svg class="squiggle" aria-hidden="true"><use href="#squiggle"/></svg>
                     </div>
+                    <ol class="steps">
+                        <li class="step reveal">
+                            <h3>פונים אליי</h3>
+                            <p>שולחות הודעה בוואטסאפ או מתקשרות, ומספרות בכמה מילים מה מעסיק אתכן. אפשר גם רק להתייעץ.</p>
+                        </li>
+                        <li class="step reveal">
+                            <h3>מפגשים אישיים</h3>
+                            <p>מפגש נמשך כשעה. התהליך מותאם אישית לקצב ולצרכים הייחודיים של הנערה.</p>
+                        </li>
+                        <li class="step reveal">
+                            <h3>ליווי והורים שותפים</h3>
+                            <p>הקשר עם ההורים הוא עוגן חשוב. יש שיחות ועדכונים שוטפים, כדי שתדעי איך לחזק ולתמוך בה גם בבית.</p>
+                        </li>
+                    </ol>
                 </div>
+                <svg class="wave to-sand" aria-hidden="true"><use href="#wave"/></svg>
             </section>
 
-            <section class="section alt" style="position: relative;">
-                <div class="container-wide fade-in">
-                    <h2>מילים מהלב שלכן</h2>
-                    
-                    <div class="slider-wrapper">
-                        <button class="slider-btn prev" onclick="scrollSlider(1)" aria-label="הקודם"><i class="fas fa-chevron-right"></i></button>
-                        
-                        <div class="screenshots-scroll-container" id="reviewsSlider">
-                            <div class="screenshot-card">
-                                <img src="rev1.jpeg" alt="המלצת הורים 1">
-                            </div>
-                            <div class="screenshot-card">
-                                <img src="rev2.jpeg" alt="המלצת הורים 2">
-                            </div>
-                            <div class="screenshot-card">
-                                <img src="rev3.jpeg" alt="המלצת הורים 3">
-                            </div>
-                            <div class="screenshot-card">
-                                <img src="rev4.jpeg" alt="המלצת הורים 4">
-                            </div>
-                            <div class="screenshot-card">
-                                <img src="rev5.jpeg" alt="המלצת הורים 5">
-                            </div>
-                        </div>
-
-                        <button class="slider-btn next" onclick="scrollSlider(-1)" aria-label="הבא"><i class="fas fa-chevron-left"></i></button>
-                    </div>
-
-                    <div class="contact-box" style="max-width: 900px; margin: 40px auto 0 auto;">
-                        <h3>דברי איתי</h3>
-                        <p>לשיחה ישירה, התייעצות או קביעת פגישה, אפשר ליצור קשר בוואטסאפ או בטלפון:</p>
-                        <a href="https://wa.me/972523916024" class="btn-main" target="_blank" aria-label="שליחת הודעת וואטסאפ" style="margin-bottom: 20px;"><i class="fab fa-whatsapp"></i> שליחת הודעת וואטסאפ</a>
-                        <div>
-                            <span style="display: block; margin-bottom: 5px;">למי שאין וואטסאפ, ניתן להתקשר:</span>
-                            <div class="phone-display">052-3916024</div>
+            <!-- ===== המלצות: אייפון עם שיחת וואטסאפ ===== -->
+            <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+                <div class="container reviews-grid">
+                    <div class="reviews-text reveal">
+                        <p class="eyebrow">המלצות</p>
+                        <h2 id="reviews-title">מילים <span class="hl">מהלב</span> שלכן</h2>
+                        <svg class="squiggle" aria-hidden="true"><use href="#squiggle"/></svg>
+                        <p class="lead" style="margin-top:18px">הודעות אמיתיות ששלחו לי בוואטסאפ. אפשר לגלול בתוך הטלפון, וללחוץ על הודעה כדי לראות אותה בגודל מלא.</p>
+                        <div class="btn-row">
+                            <a href="https://wa.me/972523916024" data-wa="teen" class="btn btn-wa" target="_blank" rel="noopener">
+                                <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+                                גם אני רוצה לדבר איתך
+                            </a>
                         </div>
                     </div>
+
+                    <div class="phone-wrap reveal">
+                        <div class="phone">
+                            <span class="phone-island" aria-hidden="true"></span>
+                            <div class="phone-screen">
+                                <div class="phone-status" aria-hidden="true">
+                                    <span>9:41</span>
+                                    <span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+                                </div>
+                                <div class="wa-head" aria-hidden="true">
+                                    <span class="back"><svg class="i" style="width:22px;height:22px"><use href="#i-chev-r"/></svg></span>
+                                    <img src="images/avatar-120.jpg" alt="" width="38" height="38" loading="lazy">
+                                    <span class="who"><strong>בר שירה דהן</strong><span>המלצות מהלב</span></span>
+                                </div>
+
+                                <div class="chat" id="chat" tabindex="0" role="region" aria-label="המלצות בצורת שיחת וואטסאפ. אפשר לגלול">
+                                    <div class="chat-inner">
+                                        <div class="chat-group" id="chatGroup">
+                                            <span class="chat-date">המלצות מהלב 🤍</span>
+                                            <div class="bubble">
+                                                <button type="button" data-full="images/review-1.jpg" aria-label="הגדלת המלצה 1 מתוך 5">
+                                                    <img src="images/review-1.jpg" width="640" height="1062" loading="lazy" alt="המלצה 1 מתוך 5: צילום מסך של הודעת וואטסאפ">
+                                                </button>
+                                                <span class="meta" aria-hidden="true">המלצה 1 <svg class="i"><use href="#i-double"/></svg></span>
+                                            </div>
+                                            <div class="bubble">
+                                                <button type="button" data-full="images/review-2.jpg" aria-label="הגדלת המלצה 2 מתוך 5">
+                                                    <img src="images/review-2.jpg" width="640" height="468" loading="lazy" alt="המלצה 2 מתוך 5: צילום מסך של הודעת וואטסאפ">
+                                                </button>
+                                                <span class="meta" aria-hidden="true">המלצה 2 <svg class="i"><use href="#i-double"/></svg></span>
+                                            </div>
+                                            <div class="bubble">
+                                                <button type="button" data-full="images/review-3.jpg" aria-label="הגדלת המלצה 3 מתוך 5">
+                                                    <img src="images/review-3.jpg" width="640" height="1360" loading="lazy" alt="המלצה 3 מתוך 5: צילום מסך של הודעת וואטסאפ">
+                                                </button>
+                                                <span class="meta" aria-hidden="true">המלצה 3 <svg class="i"><use href="#i-double"/></svg></span>
+                                            </div>
+                                            <div class="bubble">
+                                                <button type="button" data-full="images/review-4.jpg" aria-label="הגדלת המלצה 4 מתוך 5">
+                                                    <img src="images/review-4.jpg" width="640" height="568" loading="lazy" alt="המלצה 4 מתוך 5: צילום מסך של הודעת וואטסאפ">
+                                                </button>
+                                                <span class="meta" aria-hidden="true">המלצה 4 <svg class="i"><use href="#i-double"/></svg></span>
+                                            </div>
+                                            <div class="bubble">
+                                                <button type="button" data-full="images/review-5.jpg" aria-label="הגדלת המלצה 5 מתוך 5">
+                                                    <img src="images/review-5.jpg" width="640" height="406" loading="lazy" alt="המלצה 5 מתוך 5: צילום מסך של הודעת וואטסאפ">
+                                                </button>
+                                                <span class="meta" aria-hidden="true">המלצה 5 <svg class="i"><use href="#i-double"/></svg></span>
+                                            </div>
+                                        </div>
+                                        <!-- עותק נוסף לגלילה רציפה ללא קפיצה; מוסתר מקוראי מסך -->
+                                        <div class="chat-group" id="chatGroupClone" aria-hidden="true" inert></div>
+                                    </div>
+                                </div>
+
+                                <div class="wa-foot">
+                                    <a href="https://wa.me/972523916024" data-wa="teen" target="_blank" rel="noopener">
+                                        <span>כתבי לי הודעה…</span>
+                                        <span class="send" aria-hidden="true"><svg class="i"><use href="#i-send"/></svg></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" class="chat-pause" id="chatPause" aria-pressed="false" aria-controls="chat">
+                            <svg class="i i-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+                            <svg class="i i-play" aria-hidden="true"><use href="#i-play"/></svg>
+                            <span>עצירת הגלילה</span>
+                        </button>
+                    </div>
                 </div>
-                <div class="wave-divider-alt">
-                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
-                    </svg>
-                </div>
+                <svg class="wave to-cream" aria-hidden="true"><use href="#wave"/></svg>
             </section>
 
-            <section class="cta-section">
-                <div class="container fade-in">
-                    <h2>מוכנה לעשות את הצעד הראשון עבור הבת שלך?</h2>
-                    <p>דברי איתי ונתחיל מסע של הקשבה, חיבור וריפוי.</p>
-                    <a href="https://wa.me/972523916024" class="btn-main" target="_blank" aria-label="לשיחת וואטסאפ אישית"><i class="fab fa-whatsapp"></i> לשיחת וואטסאפ אישית איתי</a>
+            <!-- ===== שאלות נפוצות ===== -->
+            <section class="section faq" id="faq" aria-labelledby="faq-title">
+                <div class="container narrow">
+                    <div class="section-head reveal">
+                        <p class="eyebrow">שאלות נפוצות</p>
+                        <h2 id="faq-title">יש לך שאלה? <span class="hl">אולי התשובה כאן</span></h2>
+                        <svg class="squiggle" aria-hidden="true"><use href="#squiggle"/></svg>
+                    </div>
+                    <div class="faq-list reveal">
+                        <details class="faq-item">
+                            <summary><h3>איך יודעים שהגיע הזמן להתחיל תהליך טיפול רגשי?</h3><span class="plus" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+                            <div class="answer"><p>כאשר את רואה שהבת שלך מתמודדת לאורך זמן עם קושי רגשי, חברתי, סגירות פתאומית, תסכול עמוק או חרדה שמשפיעים על השמחה והתפקוד היומיומי שלה, זה הזמן לתת לה את המעטפת המקצועית שתעזור לה לצמוח.</p></div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><h3>האם יש שיתוף פעולה והדרכה להורים במהלך התהליך?</h3><span class="plus" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+                            <div class="answer"><p>בהחלט. הקשר עם ההורים הוא עוגן חשוב ביותר. אנחנו מקיימות שיחות ועדכונים שוטפים כדי לוודא שאתם כהורים יודעים איך לחזק ולתמוך בה גם בבית.</p></div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><h3>כמה זמן נמשך כל מפגש ומה אורך התהליך?</h3><span class="plus" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+                            <div class="answer"><p>אורך מפגש הוא כשעה, והתהליך מותאם אישית לקצב של הנערה ולצרכים הייחודיים שלה.</p></div>
+                        </details>
+                        <details class="faq-item">
+                            <summary><h3>איך מתחילים?</h3><span class="plus" aria-hidden="true"><svg class="i"><use href="#i-plus"/></svg></span></summary>
+                            <div class="answer"><p>שולחים לי הודעה בוואטסאפ או מתקשרים למספר <a href="tel:+972523916024" dir="ltr">052-3916024</a>, ונקבע שיחה ראשונית ללא התחייבות.</p></div>
+                        </details>
+                    </div>
                 </div>
+                <svg class="wave to-brown" aria-hidden="true"><use href="#wave"/></svg>
+            </section>
+
+            <!-- ===== יצירת קשר ===== -->
+            <section class="section contact" id="contact" aria-labelledby="contact-title">
+                <div class="container narrow reveal">
+                    <p class="eyebrow">דברי איתי</p>
+                    <h2 id="contact-title">מוכנה לעשות את הצעד הראשון עבור הבת שלך?</h2>
+                    <p class="lead">לשיחה ישירה, התייעצות או קביעת פגישה. דברי איתי ונתחיל מסע של הקשבה, חיבור וריפוי.</p>
+                    <div class="btn-row center">
+                        <a href="https://wa.me/972523916024" data-wa="teen" class="btn btn-wa" target="_blank" rel="noopener">
+                            <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
+                            לשיחת וואטסאפ אישית
+                        </a>
+                        <a href="tel:+972523916024" class="btn btn-ghost">
+                            <svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>
+                            חיוג ישיר
+                        </a>
+                    </div>
+                    <p class="phone-line">למי שאין וואטסאפ, אפשר להתקשר: <a href="tel:+972523916024" class="phone-display">052-3916024</a></p>
+                </div>
+                <svg class="wave to-dark" aria-hidden="true"><use href="#wave"/></svg>
             </section>
         </main>
 
-        <footer>
-            <p>כל הזכויות שמורות © בר שירה דהן | פיתוח ועיצוב אתרים: א.ס</p>
-            <div class="footer-links">
-                <a role="button" tabindex="0" onclick="openModal('accessibilityModal')" onkeypress="if(event.key==='Enter') openModal('accessibilityModal')">הצהרת נגישות</a>
-                <span>•</span>
-                <a role="button" tabindex="0" onclick="openModal('privacyModal')" onkeypress="if(event.key==='Enter') openModal('privacyModal')">מדיניות פרטיות</a>
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div>
+                        <div class="footer-brand">
+                            <img class="avatar" src="images/avatar-120.jpg" alt="" width="54" height="54" loading="lazy">
+                            <div><strong>בר שירה דהן</strong>מטפלת רגשית<br>בעלת תואר MA בחינוך</div>
+                        </div>
+                        <p>ליווי רגשי לנערות ולמתבגרות. להאיר את האור הפנימי.</p>
+                    </div>
+                    <nav aria-label="ניווט בתחתית העמוד">
+                        <h2>באתר</h2>
+                        <ul>
+                            <li><a href="#about">היכרות</a></li>
+                            <li><a href="#teens">ליווי רגשי לנערות</a></li>
+                            <li><a href="#reviews">המלצות</a></li>
+                            <li><a href="#faq">שאלות נפוצות</a></li>
+                            <li><a href="women.html">טיפול רגשי לנשים</a></li>
+                        </ul>
+                    </nav>
+                    <div>
+                        <h2>יצירת קשר</h2>
+                        <ul>
+                            <li><a href="https://wa.me/972523916024" data-wa="teen" target="_blank" rel="noopener">וואטסאפ</a></li>
+                            <li>טלפון: <a href="tel:+972523916024" dir="ltr">052-3916024</a></li>
+                            <li><button type="button" class="link-btn" onclick="openModal('accessibilityModal', this)">הצהרת נגישות</button></li>
+                            <li><button type="button" class="link-btn" onclick="openModal('privacyModal', this)">מדיניות פרטיות</button></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>כל הזכויות שמורות © בר שירה דהן</p>
+                    <p>פיתוח ועיצוב אתרים: א.ס</p>
+                </div>
             </div>
         </footer>
     </div>
 
-    <!-- כפתורים צפים מחוץ למעטפת -->
-    <div class="accessibility-btn" role="button" aria-label="פתח תפריט נגישות" tabindex="0" onclick="toggleAccessMenu(event)" onkeypress="if(event.key==='Enter') toggleAccessMenu(event)">
-        <i class="fas fa-universal-access" aria-hidden="true"></i>
-    </div>
-
-    <div class="accessibility-menu" id="accessMenu">
-        <h4>תפריט נגישות תקני (AA)</h4>
-        <button onclick="increaseText()">הגדל טקסט (+)</button>
-        <button onclick="decreaseText()">הקטן טקסט (-)</button>
-        <button onclick="toggleContrastAA()">ניגודיות גבוהה (AA)</button>
-        <button onclick="toggleGrayscale()">גווני אפור</button>
-        <button onclick="resetAccessibility()">איפוס הגדרות</button>
-    </div>
-
-    <a href="https://wa.me/972523916024" class="whatsapp-float" target="_blank" aria-label="צרי קשר בוואטסאפ">
-        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+    <!-- כפתורים צפים -->
+    <a href="https://wa.me/972523916024" data-wa="teen" class="wa-float" target="_blank" rel="noopener" aria-label="צרי קשר בוואטסאפ">
+        <svg class="i i-fill" aria-hidden="true"><use href="#i-wa"/></svg>
     </a>
 
+    <button class="access-btn" type="button" id="accessBtn" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="accessMenu" onclick="toggleAccessMenu(event)">
+        <svg class="i" aria-hidden="true"><use href="#i-access"/></svg>
+    </button>
+    <div class="access-menu" id="accessMenu" hidden>
+        <h2>תפריט נגישות</h2>
+        <button type="button" onclick="increaseText()">הגדלת טקסט (+)</button>
+        <button type="button" onclick="decreaseText()">הקטנת טקסט (-)</button>
+        <button type="button" id="contrastBtn" aria-pressed="false" onclick="toggleContrastAA()">ניגודיות גבוהה</button>
+        <button type="button" id="grayBtn" aria-pressed="false" onclick="toggleGrayscale()">גווני אפור</button>
+        <button type="button" onclick="resetAccessibility()">איפוס הגדרות</button>
+    </div>
+
+    <!-- חלונות קופצים -->
     <div class="modal-overlay" id="accessibilityModal">
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="accTitle">
-            <button class="close-modal" onclick="closeModal('accessibilityModal')" aria-label="סגור חלון">&times;</button>
-            <h3 id="accTitle">הצהרת נגישות</h3>
+            <button class="close-modal" type="button" onclick="closeModal('accessibilityModal')" aria-label="סגירת החלון"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+            <h2 id="accTitle">הצהרת נגישות</h2>
             <p><strong>הבהרה משפטית:</strong> לידיעת המשתמשות, העסק אינו מחויב חוקית בהנגשת אתרי אינטרנט לפי תקנות שוויון זכויות לאנשים עם מוגבלות (בשל היקפו/מחזור פעילותו), אך אנו בוחרים להנגיש את האתר מרצוננו החופשי ומתוך תפיסת עולם חברתית ואנושית המאמינה במתן שירות שוויוני ומכבד לכלל הלקוחות.</p>
             <p>האתר הותאם והונגש בהתאם להנחיות תקן הישראלי (תקן 5568) לנגישות תכנים באינטרנט ברמת <strong>AA</strong>.</p>
             <p><strong>התאמות הנגישות המיושמות באתר:</strong></p>
@@ -889,115 +488,28 @@
                 <li><strong>טקסט חלופי ותיאורים (ALT):</strong> הקפדה על מתן טקסטים חלופיים תקינים לתמונות המופיעות באתר.</li>
                 <li><strong>ניגודיות צבעים ושינוי גודל:</strong> אפשרות להגדלה והקטנה גלובלית של כל טקסט ותוכן האתר, לצד מעבר לניגודיות גבוהה וגווני אפור.</li>
             </ul>
-            <p><strong>רכזת נגישות בעסק:</strong> בר שירה דהן<br>טלפון / וואטסאפ: 052-3916024</p>
+            <p><strong>רכזת נגישות בעסק:</strong> בר שירה דהן<br>טלפון / וואטסאפ: <a href="tel:+972523916024" dir="ltr">052-3916024</a></p>
         </div>
     </div>
 
     <div class="modal-overlay" id="privacyModal">
         <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="privTitle">
-            <button class="close-modal" onclick="closeModal('privacyModal')" aria-label="סגור חלון">&times;</button>
-            <h3 id="privTitle">מדיניות פרטיות</h3>
-            <p>בר שירה דהן – אימון רגשית למתבגרות מכבדת את פרטיותן של המשתמשות והמבקרות באתר, ומחויבת להגן עליה בהתאם לחוק הגנת הפרטיות.</p>
+            <button class="close-modal" type="button" onclick="closeModal('privacyModal')" aria-label="סגירת החלון"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+            <h2 id="privTitle">מדיניות פרטיות</h2>
+            <p>בר שירה דהן – טיפול רגשי מכבדת את פרטיותן של המשתמשות והמבקרות באתר, ומחויבת להגן עליה בהתאם לחוק הגנת הפרטיות.</p>
             <p><strong>1. איסוף מידע:</strong> אנו אוספים מידע אישי שנמסר על ידי המשתמשת מרצון מלא (כגון שם ומספר טלפון) בעת פנייה יזומה דרך אפליקציית וואטסאפ או שיחת טלפון.</p>
-            <p><strong>2. שימוש במידע:</strong> המידע משמש אך ורק לצורך מענה לפניות, מתן שירותי האימון הרגשי ותיאום פגישות מול הלקוחות, ואינו מועבר לצד שלישי.</p>
-            <p><strong>3. זכות עיון:</strong> כל אדם זכאי לפנות ולבקש לעיין במידע שנשמר עליו או לבקש את מחיקתו דרך פנייה לטלפון: 052-3916024.</p>
+            <p><strong>2. שימוש במידע:</strong> המידע משמש אך ורק לצורך מענה לפניות, מתן שירותי הטיפול הרגשי ותיאום פגישות מול הלקוחות, ואינו מועבר לצד שלישי.</p>
+            <p><strong>3. זכות עיון:</strong> כל אדם זכאי לפנות ולבקש לעיין במידע שנשמר עליו או לבקש את מחיקתו דרך פנייה לטלפון: <a href="tel:+972523916024" dir="ltr">052-3916024</a>.</p>
         </div>
     </div>
 
-    <script>
-        window.addEventListener('scroll', function() {
-            const header = document.getElementById('mainHeader');
-            if (window.scrollY > 150) {
-                header.classList.add('visible');
-            } else {
-                header.classList.remove('visible');
-            }
-        });
+    <div class="modal-overlay" id="reviewModal">
+        <div class="modal-content modal-image" role="dialog" aria-modal="true" aria-label="המלצה בגודל מלא">
+            <button class="close-modal" type="button" onclick="closeModal('reviewModal')" aria-label="סגירת החלון"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
+            <img id="reviewModalImg" alt="">
+        </div>
+    </div>
 
-        function scrollSlider(direction) {
-            const container = document.getElementById('reviewsSlider');
-            container.scrollBy({ left: direction * 310, behavior: 'smooth' });
-        }
-
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
-
-        const observer = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('appear');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(section => {
-            observer.observe(section);
-        });
-
-        function toggleAccessMenu(event) {
-            if (event) event.stopPropagation();
-            const menu = document.getElementById('accessMenu');
-            if (menu.style.display === 'block') {
-                menu.style.display = 'none';
-            } else {
-                menu.style.display = 'block';
-            }
-        }
-
-        let currentZoom = 1;
-
-        function increaseText() {
-            if (currentZoom < 1.4) {
-                currentZoom += 0.1;
-                document.documentElement.style.setProperty('--zoom-level', currentZoom);
-            }
-        }
-
-        function decreaseText() {
-            if (currentZoom > 0.85) {
-                currentZoom -= 0.1;
-                document.documentElement.style.setProperty('--zoom-level', currentZoom);
-            }
-        }
-
-        function toggleContrastAA() {
-            document.body.classList.toggle('contrast-aa');
-        }
-
-        function toggleGrayscale() {
-            document.body.classList.toggle('grayscale');
-        }
-
-        function resetAccessibility() {
-            currentZoom = 1;
-            document.documentElement.style.setProperty('--zoom-level', 1);
-            document.body.classList.remove('contrast-aa', 'grayscale');
-        }
-
-        function openModal(modalId) {
-            document.getElementById(modalId).style.display = 'flex';
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).style.display = 'none';
-        }
-
-        window.onclick = function(event) {
-            const menu = document.getElementById('accessMenu');
-            const btn = document.querySelector('.accessibility-btn');
-            
-            if (menu.style.display === 'block' && !menu.contains(event.target) && !btn.contains(event.target)) {
-                menu.style.display = 'none';
-            }
-
-            if (event.target.classList.contains('modal-overlay')) {
-                event.target.style.display = 'none';
-            }
-        }
-    </script>
+    <script src="js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,6 @@
+# Note: search engines read robots.txt only from the domain root.
+# On rels12.github.io/Bar-shira/ this file takes effect only if the site moves to its own domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://rels12.github.io/Bar-shira/sitemap.xml
